@@ -1,3 +1,13 @@
+from db import (
+    get_menu,
+    get_available_tables,
+    book_table,
+    add_to_cart,
+    remove_or_update_cart,
+    calculate_bill,
+    cancel_booking
+)
+
 get_menu_function = {
     "name": "get_menu",
     "description":"Retrieve all available dishes from the restaurant menu along with their prices.",
@@ -63,7 +73,8 @@ add_to_cart_function = {
         "properties": {
             "booking_id": {
                 "type": "integer",
-                "description": "Booking ID for the reservation"
+                "description": "Booking ID for the reservation",
+                "default": -1
             },
             "items": {
                 "type": "object",
@@ -85,7 +96,8 @@ remove_from_cart_function = {
         "properties": {
             "booking_id": {
                 "type": "integer",
-                "description": "Booking ID for the reservation"
+                "description": "Booking ID for the reservation",
+                "default": -1
             },
             "item": {
                 "type": "string",
@@ -108,7 +120,8 @@ calculate_bill_function = {
         "properties":{
             "booking_id":{
                 "type":"integer",
-                "description":"Booking id for calculating bill"
+                "description":"Booking id for calculating bill",
+                "default": -1
             }
         },
         "required":["booking_id"]
@@ -123,7 +136,8 @@ cancel_booking_function= {
         "properties":{
             "booking_id":{
                 "type":"integer",
-                "description":"Booking id for cancellation"
+                "description":"Booking id for cancellation",
+                "default": -1
             }
         },
         "required":["booking_id"]
